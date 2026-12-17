@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Join · MyCrew</title>
+  <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <form class="box" id="f">
+    <img class="logo" src="/icon.svg" alt="">
+    <h1 id="title">MyCrew</h1>
+    <p id="how">Checking your link…</p>
+    <div id="form" hidden>
+      <div id="named">
+        <label for="name">Your name</label>
+        <input id="name" maxlength="40" autocomplete="name" placeholder="e.g. Robin">
+        <div class="hint">How everyone here will see you.</div>
+      </div>
+      <button id="go">Continue with Face ID or fingerprint</button>
+    </div>
+    <div id="msg" role="alert"></div>
+  </form>
+  <script src="/passkey.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id), token = location.hash.slice(1);
+    let again = null;
+    passkeyCall("POST", "/api/join", { token }).then((i) => {
+      again = i.name;
+      $("title").textContent = i.workspace;
+      $("how").textContent = again ? `Hello ${again}. Set up this device to get back in. Your old devices will be signed out.` : `${i.by} invited you. There's no password: you sign in with your face, finger or screen lock.`;
+      $("named").hidden = !!again; $("form").hidden = false;
+      if (!canPasskey()) { $("msg").textContent = NO_PASSKEY; $("go").disabled = true; }
+    }).catch((e) => { $("how").textContent = ""; $("msg").textContent = e.message; });
+    $("f").onsubmit = async (e) => {
+      e.preventDefault();
+      $("msg").textContent = ""; $("go").disabled = true;
+      try { await passkeyEnter("join", { token, ...(again ? {} : { name: $("name").value }) }); location.href = "/"; }
+      catch (x) { $("msg").textContent = passkeyError(x); $("go").disabled = false; }
+    };
+  </script>
+</body>
+</html>

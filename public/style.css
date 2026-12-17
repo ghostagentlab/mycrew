@@ -1,0 +1,25 @@
+/* The pages you see before signing in: set-up, join and sign-in. */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif; color: #e2e8f0; color-scheme: dark;
+  background: radial-gradient(1000px 600px at 10% -10%, #14283a, transparent), radial-gradient(900px 500px at 110% 110%, #10282c, transparent), #0d1117;
+  -webkit-font-smoothing: antialiased; }
+.box { width: 100%; max-width: 400px; background: #151b23; border: 1px solid #253041; border-radius: 20px; padding: 32px 28px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.45); text-align: center; }
+.logo { display: block; width: 56px; height: 56px; margin: 0 auto 14px; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -.3px; overflow-wrap: anywhere; }
+p { color: #8b97a6; margin: 6px 0 20px; font-size: 14px; }
+label { display: block; text-align: left; font-size: 13px; font-weight: 600; color: #c3cdd9; margin: 14px 0 6px; }
+input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #253041; border-radius: 12px;
+  background: #1c2430; color: inherit; outline: none; }
+input:focus { border-color: #4a86b4; background: #1f2935; box-shadow: 0 0 0 3px rgba(74,134,180,.2); }
+input::placeholder { color: #5c6878; }
+.hint { text-align: left; font-size: 12.5px; color: #8b97a6; margin: 6px 2px 0; }
+button { width: 100%; margin-top: 20px; font: inherit; font-size: 16px; font-weight: 600; padding: 13px; border: 0;
+  border-radius: 12px; background: #2c5d80; color: #fff; cursor: pointer; }
+button:hover { background: #336b93; }
+button:disabled { opacity: .6; cursor: default; }
+button.link { background: none; color: #8b97a6; font-size: 13px; font-weight: 500; padding: 8px; margin-top: 10px; }
+button.link:hover { color: #e2e8f0; text-decoration: underline; }
+[hidden] { display: none !important; }
+#msg { color: #f0605a; min-height: 1.3em; margin-top: 12px; font-size: 14px; }

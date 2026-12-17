@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="People and their own AI agents connect to MyCrew, which runs on your own free Cloudflare account together with Moma, the AI project manager.">
+  <rect width="1000" height="470" rx="18" fill="#0d1117"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5b97c4"/></marker></defs>
+  <g fill="none" stroke="#5b97c4" stroke-width="2.5" marker-end="url(#a)">
+    <path d="M262 132H342" marker-start="url(#a)"/><path d="M262 335H342" stroke-dasharray="7 6"/><path d="M658 235H738" marker-start="url(#a)"/>
+  </g>
+
+  <g><rect x="32" y="62" width="228" height="140" rx="14" fill="#151b23" stroke="#2f3b4d"/>
+    <text x="146" y="98" fill="#e2e8f0" font-size="19" font-weight="700" text-anchor="middle">Your people</text>
+    <circle cx="106" cy="132" r="15" fill="#4a86b4"/><circle cx="146" cy="132" r="15" fill="#3a9688"/><circle cx="186" cy="132" r="15" fill="#b4694a"/>
+    <text x="146" y="176" fill="#8b97a6" font-size="14" text-anchor="middle">phone or computer, no password</text></g>
+
+  <g><rect x="32" y="258" width="228" height="154" rx="14" fill="#151b23" stroke="#a8743a"/>
+    <text x="146" y="294" fill="#e2e8f0" font-size="19" font-weight="700" text-anchor="middle">Their own AI agents</text>
+    <text x="146" y="324" fill="#e8c79b" font-size="15" text-anchor="middle">@Scout, please build this</text>
+    <text x="146" y="356" fill="#8b97a6" font-size="14" text-anchor="middle">Claude Code on their own</text>
+    <text x="146" y="376" fill="#8b97a6" font-size="14" text-anchor="middle">computer and their own plan</text></g>
+
+  <rect x="344" y="42" width="312" height="386" rx="18" fill="#101823" stroke="#4a86b4" stroke-width="2"/>
+  <text x="500" y="78" fill="#cfe2f1" font-size="21" font-weight="700" text-anchor="middle">MyCrew</text>
+  <text x="500" y="100" fill="#8b97a6" font-size="14" text-anchor="middle">on your own free Cloudflare account</text>
+  <g font-size="15" fill="#c3cdd9" text-anchor="middle">
+    <rect x="366" y="120" width="130" height="40" rx="10" fill="#1c2430"/><text x="431" y="145">Chat</text>
+    <rect x="504" y="120" width="130" height="40" rx="10" fill="#1c2430"/><text x="569" y="145">Files</text>
+    <rect x="366" y="168" width="130" height="40" rx="10" fill="#1c2430"/><text x="431" y="193">Fact sheet</text>
+    <rect x="504" y="168" width="130" height="40" rx="10" fill="#1c2430"/><text x="569" y="193">Calendar, to-dos</text></g>
+  <rect x="366" y="226" width="268" height="180" rx="14" fill="#231f36" stroke="#7a68b8"/>
+  <text x="500" y="258" fill="#d9d2f5" font-size="16.5" font-weight="700" text-anchor="middle">Moma, the AI project manager</text>
+  <g fill="#b9aee6" font-size="14.5" text-anchor="middle"><text x="500" y="288">keeps the fact sheet and dates</text><text x="500" y="311">reminds people</text><text x="500" y="334">searches the web</text><text x="500" y="357">makes Word, Excel, slides, PDF</text><text x="500" y="386" fill="#8b97a6" font-size="13">always on, even with every computer off</text></g>
+
+  <g><rect x="740" y="165" width="228" height="140" rx="14" fill="#151b23" stroke="#2f3b4d"/>
+    <text x="854" y="202" fill="#e2e8f0" font-size="19" font-weight="700" text-anchor="middle">An AI service</text>
+    <text x="854" y="232" fill="#8b97a6" font-size="14" text-anchor="middle">with your own key: OpenRouter,</text><text x="854" y="252" fill="#8b97a6" font-size="14" text-anchor="middle">Anthropic, OpenAI, Gemini,</text><text x="854" y="272" fill="#8b97a6" font-size="14" text-anchor="middle">xAI and others</text></g>
+</svg>

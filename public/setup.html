@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up · MyCrew</title>
+  <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <form class="box" id="f">
+    <img class="logo" src="/icon.svg" alt="">
+    <h1 id="title">Set up MyCrew</h1>
+    <p id="how">You'll be the owner. After this you can invite your people.</p>
+    <label for="code">Set-up code</label>
+    <input id="code" type="password" autocomplete="off" required>
+    <div class="hint">The SETUP_CODE you chose when you put MyCrew on Cloudflare.</div>
+    <div id="first">
+      <label for="name">Your name</label>
+      <input id="name" maxlength="40" autocomplete="name" placeholder="e.g. Sam">
+      <label for="workspace">Name of your workspace</label>
+      <input id="workspace" maxlength="60" placeholder="e.g. Sam &amp; Robin">
+    </div>
+    <button id="go">Continue with Face ID or fingerprint</button>
+    <div id="msg" role="alert"></div>
+  </form>
+  <script src="/passkey.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let done = false;
+    passkeyCall("GET", "/api/setup").then((s) => {
+      done = s.done;
+      if (!done) return;
+      $("title").textContent = "Get back in";
+      $("how").textContent = "For the owner, if you've lost all your devices. Your old devices will be signed out.";
+      $("first").hidden = true;
+    }).catch((e) => { $("msg").textContent = e.message; $("go").disabled = true; });
+    if (!canPasskey()) { $("msg").textContent = NO_PASSKEY; $("go").disabled = true; }
+    $("f").onsubmit = async (e) => {
+      e.preventDefault();
+      $("msg").textContent = ""; $("go").disabled = true;
+      try {
+        await passkeyEnter("setup", { code: $("code").value, ...(done ? {} : { name: $("name").value, workspace: $("workspace").value,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }) });
+        location.href = "/";
+      } catch (x) { $("msg").textContent = passkeyError(x); $("go").disabled = false; }
+    };
+  </script>
+</body>
+</html>

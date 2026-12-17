@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fact sheet</title>
+  <link rel="icon" href="/icon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117; --card: #151b23; --raise: #1c2430; --hover: #1f2935; --ink: #e2e8f0; --ink-2: #c3cdd9;
+      --soft: #8b97a6; --faint: #5c6878; --line: #253041; --line-2: #2f3b4d;
+      --brand: #4a86b4; --brand-soft: rgba(74,134,180,.16); --agent: #7a68b8; --danger: #f0605a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased;
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang HK", system-ui, sans-serif; }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; min-width: 0; }
+    .head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-top: 3px solid #1d4d5c; }
+    .badge { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #2c5d80, #1f4a5e); color: #d6e6f2;
+      font-size: 18px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
+    .head .titles { flex: 1; min-width: 200px; }
+    h1 { font-size: 22px; margin: 0; letter-spacing: -.3px; }
+    .sub { color: var(--soft); font-size: 13px; margin-top: 2px; }
+    .btn { border: 1px solid var(--line-2); background: var(--raise); color: var(--ink); padding: 8px 14px; border-radius: 10px;
+      font-weight: 500; font-size: 14px; text-decoration: none; white-space: nowrap; }
+    .btn:hover { background: var(--hover); border-color: #3a4759; }
+    .todos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+    .todo h2 { display: flex; align-items: center; gap: 10px; }
+    .todo h2 .n { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--soft); }
+    .avatar { width: 26px; height: 26px; border-radius: 50%; color: #eef4f8; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+    .todo ul { list-style: none; margin: 0; padding: 0; }
+    .todo li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); }
+    .todo li:first-child { border-top: 0; }
+    .todo .dot { width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; border: 2px solid #3d4a5c; flex-shrink: 0; font-size: 10px;
+      font-weight: 700; display: grid; place-items: center; }
+    .todo .t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .todo .due { font-size: 12px; font-weight: 600; color: #a9cbe5; background: var(--brand-soft); padding: 1px 8px; border-radius: 6px;
+      white-space: nowrap; margin-top: 2px; }
+    .todo .due.late { color: var(--danger); background: rgba(229,83,75,.14); }
+    .todo li.done .t { color: var(--faint); text-decoration: line-through; }
+    .todo li.done .dot { background: #2f6f58; border-color: #2f6f58; color: #fff; }
+    h2 { font-size: 17px; margin: 0 0 12px; letter-spacing: -.2px; }
+    .facts h3 { font-size: 15px; margin: 18px 0 6px; color: #cfe2f1; }
+    .facts p { margin: 8px 0; color: var(--ink-2); }
+    .facts ul, .facts ol { margin: 8px 0; padding-left: 22px; color: var(--ink-2); }
+    .facts li { margin: 4px 0; }
+    .facts b { color: var(--ink); }
+    .facts a { color: #8fc1e6; overflow-wrap: anywhere; }
+    .tbl { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-top: 1px solid var(--line); color: var(--ink-2); }
+    th { background: var(--raise); color: var(--ink); border-top: 0; font-weight: 600; }
+    figure { margin: 14px 0; }
+    figure img { display: block; max-width: 100%; max-height: 720px; border-radius: 12px; border: 1px solid var(--line-2); cursor: zoom-in; }
+    figcaption { color: var(--soft); font-size: 13px; margin-top: 6px; }
+    .jump { display: flex; gap: 8px; flex-wrap: wrap; }
+    .jump a { font-size: 13px; color: #a9cbe5; background: var(--brand-soft); border: 1px solid rgba(74,134,180,.35); padding: 4px 12px;
+      border-radius: 999px; text-decoration: none; }
+    .jump a:hover { color: #fff; border-color: var(--brand); }
+    .oldbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-color: rgba(168,116,58,.6); background: rgba(168,116,58,.14); }
+    .oldbar span { flex: 1; min-width: 200px; }
+    .copies button { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink-2); font: inherit;
+      font-size: 14px; padding: 9px 4px; cursor: pointer; }
+    .copies button:hover { color: #fff; }
+    button.btn { cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; }
+    .empty { color: var(--faint); font-size: 14px; }
+    .lightbox { position: fixed; inset: 0; z-index: 30; background: rgba(3,6,10,.92); display: grid; place-items: center; padding: 20px; cursor: zoom-out; }
+    .lightbox img { max-width: 100%; max-height: calc(100vh - 40px); object-fit: contain; border-radius: 8px; }
+    @media (max-width: 760px) { main { padding: 14px; } .card { padding: 16px; } }
+  </style>
+</head>
+<body>
+<main id="main"></main>
+<script>
+// AI agents write this page's content. It only ever goes in as text: never as HTML.
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k);
+  return e;
+}
+const pid = new URLSearchParams(location.search).get("p") || "";
+const base = `/api/projects/${encodeURIComponent(pid)}`;
+
+// **bold** and web links inside a line.
+const inline = (s) => s.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>)]+)/).filter(Boolean).map((x) => {
+  if (/^\*\*[^*]+\*\*$/.test(x)) return el("b", { text: x.slice(2, -2) });
+  const named = x.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+  if (named || /^https?:\/\//.test(x)) return el("a", { href: named ? named[2] : x, target: "_blank", rel: "noopener noreferrer", text: named ? named[1] : x });
+  return x;
+});
+
+function lightbox(src) {
+  const close = () => { box.remove(); document.removeEventListener("keydown", esc); };
+  const esc = (e) => { if (e.key === "Escape") close(); };
+  const box = el("div", { class: "lightbox", onclick: close }, el("img", { src }));
+  document.addEventListener("keydown", esc);
+  document.body.append(box);
+}
+
+function picture(caption, id) {
+  const src = `/api/files/${id}/view`;
+  const img = el("img", { src, alt: caption, onclick: () => lightbox(src) });
+  img.addEventListener("error", () => img.replaceWith(el("div", { class: "empty", text: "(this picture was deleted)" })));
+  return el("figure", {}, img, caption ? el("figcaption", { text: caption }) : null);
+}
+
+// Simple Markdown → cards: one per "## " heading.
+function facts(text) {
+  const cards = [];
+  let card = null, list = null, para = [];
+  const add = (node) => { if (!card) { card = el("section", { class: "card facts" }); cards.push(card); } card.append(node); };
+  const flush = () => { if (para.length) add(el("p", {}, inline(para.join(" ")))); para = []; };
+  const lines = text.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const s = lines[i].trimEnd();
+    let m;
+    const item = s.match(/^\s*(?:[-*]|(\d+)[.)])\s+(.*)$/);
+    if (item) {
+      flush();
+      const tag = item[1] ? "OL" : "UL";
+      if (!list || list.tagName !== tag) { list = el(tag.toLowerCase()); if (item[1] > 1) list.start = item[1]; add(list); }
+      list.append(el("li", {}, inline(item[2])));
+      continue;
+    }
+    if (s.trim()) list = null;
+    if ((m = s.match(/^#{1,2}\s+(.*)$/))) {
+      flush();
+      card = el("section", { class: "card facts", id: "s" + cards.length }, el("h2", { text: m[1].replace(/\*\*/g, "") }));
+      cards.push(card);
+    } else if ((m = s.match(/^#{3,}\s+(.*)$/))) { flush(); add(el("h3", {}, inline(m[1]))); }
+    else if ((m = s.match(/^\s*!\[([^\]]*)\]\(file:([a-f0-9]+)\)\s*$/))) { flush(); add(picture(m[1], m[2])); }
+    else if (s.trim().startsWith("|")) {
+      flush();
+      const rows = [];
+      for (; i < lines.length && lines[i].trim().startsWith("|"); i++) {
+        const cells = lines[i].trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+        if (!cells.every((c) => /^:?-{2,}:?$/.test(c))) rows.push(cells);
+      }
+      i--;
+      add(el("div", { class: "tbl" }, el("table", {}, rows.map((r, n) => el("tr", {}, r.map((c) => el(n ? "td" : "th", {}, inline(c))))))));
+    } else if (!s.trim()) flush();
+    else para.push(s.trim());
+  }
+  flush();
+  return cards;
+}
+
+let crew = null;   // who is here, from /api/me
+const who = (n) => n === "moma" ? crew.agent.name : (n || "").startsWith("bot:") ? n.slice(4) + " (AI agent)" : crew.people.find((p) => p.id === n)?.name || "someone";
+const fullWhen = (d) => new Date(d).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+let showCopies = false;
+
+const pad = (n) => String(n).padStart(2, "0");
+function todo(p, items) {
+  const d = new Date(), today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const open = items.filter((x) => !x.done), done = items.filter((x) => x.done);
+  const row = (x) => {
+    const [y, m, day] = (x.due || "").split("-").map(Number);
+    return el("li", { class: x.done ? "done" : "" },
+      el("span", { class: "dot", text: x.done ? "✓" : "" }), el("span", { class: "t" }, inline(x.text)),
+      x.due && !x.done ? el("span", { class: "due" + (x.due < today ? " late" : ""), title: x.due < today ? "Overdue" : "Due",
+        text: new Date(y, m - 1, day).toLocaleDateString(undefined, { day: "numeric", month: "short" }) }) : null);
+  };
+  return el("section", { class: "card todo", style: `border-top:3px solid ${p.color}` },
+    el("h2", {}, el("span", { class: "avatar", text: p.name[0].toUpperCase(), style: `background:${p.color}` }), `${p.name} to do`,
+      el("span", { class: "n", text: open.length ? `${open.length} open` : "" })),
+    items.length ? el("ul", {}, open.map(row), done.map(row)) : el("div", { class: "empty", text: "Nothing right now." }));
+}
+
+async function load(oldId) {
+  if (!crew) crew = await (await fetch("/api/me")).json();
+  const r = await fetch(`${base}/factsheet`);
+  if (r.status === 401) { location.href = "/login"; return; }
+  const main = document.getElementById("main");
+  if (!r.ok) { main.replaceChildren(el("div", { class: "card empty", text: "That project isn't there." })); return; }
+  let { title, at, by, sheet } = await r.json();
+  let bar = null;
+  if (oldId) {   // looking at an old copy
+    const h = await (await fetch(`/api/history/${oldId}`)).json();
+    sheet = JSON.parse(h.content); [at, by] = [h.at, h.by];
+    bar = el("div", { class: "card oldbar" }, el("span", { text: `You're looking at an old copy, replaced by ${who(h.replaced_by)} on ${fullWhen(h.replaced_at)}.` }),
+      el("button", { class: "btn", text: "Put this copy back", onclick: async () => { await fetch(`/api/history/${oldId}/restore`, { method: "POST" }); showCopies = false; load(); } }),
+      el("button", { class: "btn", text: "Back to the current one", onclick: () => load() }));
+  }
+  const copies = el("div", { class: "card copies" });
+  if (showCopies) {
+    const rows = await (await fetch(`/api/history?kind=factsheet&ref=${encodeURIComponent(pid)}`)).json();
+    copies.append(el("h2", { text: "Old copies" }), ...(rows.length ? rows.map((h) => el("button", { text: `By ${who(h.by)}, ${h.at ? fullWhen(h.at) : ""} · replaced by ${who(h.replaced_by)}, ${fullWhen(h.replaced_at)}`,
+      onclick: () => load(h.id) })) : [el("div", { class: "empty", text: "None yet." })]));
+  }
+  document.title = `${title} · Fact sheet`;
+  const when = at ? `Updated by ${who(by)}, ${fullWhen(at)}. ` : "";
+  const cards = facts(sheet.facts);
+  const named = cards.filter((c) => c.id);
+  main.replaceChildren(
+    el("header", { class: "card head" },
+      el("div", { class: "badge", text: title.trim().slice(0, 1).toUpperCase() }),
+      el("div", { class: "titles" }, el("h1", { text: `${title} · Fact sheet` }),
+        el("div", { class: "sub", text: when + `Want something changed? Tell ${crew.agent.name} in the chat.` })),
+      el("button", { class: "btn", text: "🕘  Old copies", onclick: () => { showCopies = !showCopies; load(); } }),
+      el("a", { class: "btn", href: `${base}/chat.md`, download: "", text: "⬇  Save whole chat" }),
+      el("a", { class: "btn", href: `/#${pid}`, text: "💬  Open chat" })),
+    ...(bar ? [bar] : []), ...(showCopies ? [copies] : []),
+    el("div", { class: "todos" }, crew.people.filter((p) => !p.removed_at).map((p) => todo(p, sheet.todos[p.id] || []))),
+    ...(named.length > 2 ? [el("nav", { class: "jump" }, named.map((c) => el("a", { href: "#" + c.id, text: c.querySelector("h2").textContent })))] : []),
+    ...(cards.length ? cards : [el("div", { class: "card empty", text: `No facts yet. Ask ${crew.agent.name} in the chat to fill this in.` })]));
+}
+
+// Live: redraw the moment the sheet changes.
+function connect() {
+  const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}${base}/live`);
+  const ping = setInterval(() => { if (ws.readyState === 1) ws.send("ping"); }, 30000);
+  let first = !connect.again;
+  ws.onopen = () => { if (!first) load(); connect.again = true; };   // catch up after a dropped connection
+  ws.onmessage = (e) => { try { if (JSON.parse(e.data).what === "factsheet") load(); } catch (x) {} };
+  ws.onclose = () => { clearInterval(ping); setTimeout(connect, 5000); };
+}
+load().then(connect);
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  // MyCrew on Cloudflare. There are no account or database ids here on purpose: Cloudflare makes
+  // the database in your own account the first time you deploy.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mycrew",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "mycrew", "migrations_dir": "migrations" }],
+  // More room for files (optional): switch R2 on in your Cloudflare account, make a bucket and take the slashes off this line.
+  // "r2_buckets": [{ "binding": "FILES", "bucket_name": "mycrew-files" }],
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "MOMA", "class_name": "Moma" }, { "name": "BLOBS", "class_name": "Blobs" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Moma", "Blobs"] }],
+  "observability": { "enabled": true }
+}

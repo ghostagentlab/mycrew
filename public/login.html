@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · MyCrew</title>
+  <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="box">
+    <img class="logo" src="/icon.svg" alt="">
+    <h1>MyCrew</h1>
+    <p id="how">Welcome back</p>
+    <button id="go">Sign in with Face ID or fingerprint</button>
+    <div id="msg" role="alert"></div>
+    <button class="link" id="lost">I can't sign in</button>
+    <div class="hint" id="help" hidden>New phone or computer? If it shares a password manager with your old one (like iCloud), just sign in.
+      Otherwise ask the owner of this workspace for a new link. If you are the owner, use your set-up code on the <a href="/setup" style="color:#8fc1e6">set-up page</a>.</div>
+  </main>
+  <script src="/passkey.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    if (!canPasskey()) { $("how").textContent = NO_PASSKEY; $("go").hidden = true; }
+    $("lost").onclick = () => { $("help").hidden = !$("help").hidden; };
+    $("go").onclick = async () => {
+      $("msg").textContent = ""; $("go").disabled = true;
+      try { await passkeySignIn(); location.href = "/"; } catch (e) { $("msg").textContent = passkeyError(e); $("go").disabled = false; }
+    };
+  </script>
+</body>
+</html>
